@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="The Iceberrys is a gentle 3D animated show for children aged 2 and up about a cave bear family growing up in Iceberry Valley, the one warm valley in a frozen world.">
 <meta property="og:title" content="The Iceberrys">
-<meta property="og:description" content="A cave bear family, a warm valley in a frozen world, and a Story Wall where every day's lesson gets painted. Premieres December 24, with two new episodes every day.">
+<meta property="og:description" content="A cave bear family, a warm valley in a frozen world, and a Story Wall where every day's lesson gets painted. Premieres December 24.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
@@ -45,7 +45,7 @@
     <div class="hero-copy">
       <h1><span>Welcome to Iceberry Valley</span><img src="img/logo.svg" alt="The Iceberrys" width="780" height="290"></h1>
       <p class="lede">In a frozen world, one valley stays warm. A cave bear family and their neighbours grow up, go to school, work and solve everyday problems together, then paint each day's lesson on the Story Wall.</p>
-      <p class="launch"><b>Coming soon.</b> The Iceberrys premieres on <b>December 24</b>, with <b>two new episodes every day</b>.</p>
+      <p class="launch"><b>Coming soon.</b> The Iceberrys premieres on <b>December 24</b>. Watch the trailer and theme song now.</p>
       <div class="badges">
         <span class="badge soon">Premieres December 24</span>
         <span class="badge">Age 2+ (1 Episode/Day - Recommended)</span>
@@ -66,11 +66,11 @@
       <div class="sec-head">
         <span class="eyebrow">Watch</span>
         <h2>Trailer and theme song</h2>
-        <p class="lede">Coming soon: the series premieres on December 24, with two new episodes every day. The trailer and the theme song will play right here.</p>
+        <p class="lede">The series premieres on December 24. Until then, meet the family in the trailer and sing along with the theme song.</p>
       </div>
       <div class="vids">
-        <figure class="vid"><div class="vid-frame" role="img" aria-label="Trailer placeholder, coming soon"><span class="play" aria-hidden="true"></span><span class="soon-tag">Coming soon</span></div><figcaption><b>Season 1 trailer</b><span>A first look at Iceberry Valley and the family.</span></figcaption></figure>
-        <figure class="vid"><div class="vid-frame song" role="img" aria-label="Theme song placeholder, coming soon"><span class="play" aria-hidden="true"></span><span class="soon-tag">Coming soon</span></div><figcaption><b>The Iceberrys theme song</b><span>The song that opens every episode.</span></figcaption></figure>
+        <figure class="vid"><button type="button" class="vid-frame yt" data-yt="R9R-n1EmB9U" aria-label="Play the Season 1 trailer"><img src="img/youtube/trailer-thumb.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true"></span></button><figcaption><b>Season 1 trailer</b><span>A first look at Iceberry Valley and the family.</span></figcaption></figure>
+        <figure class="vid"><button type="button" class="vid-frame yt" data-yt="Atzs0jF67sg" aria-label="Play The Iceberrys theme song"><img src="img/youtube/song-thumb.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true"></span></button><figcaption><b>The Iceberrys theme song</b><span>The song that opens every episode.</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -295,9 +295,9 @@
           <div class="mail"><code id="email">hello@iceberrys.com</code><button class="copy" id="copyBtn" type="button">Copy address</button></div>
         </div>
         <ul>
-          <li>Premieres December 24, with two new episodes every day.</li>
+          <li>Premieres December 24.</li>
           <li>Licensing, broadcast and press enquiries are welcome.</li>
-          <li>This website does not use cookies, trackers or sign-up forms.</li>
+          <li>This website does not use cookies, trackers or sign-up forms. Videos load from YouTube in privacy-enhanced mode only when you press play.</li>
         </ul>
       </div>
     </div>
@@ -306,7 +306,7 @@
 
 <footer>
   <div class="wrap">
-    <nav class="foot-links" aria-label="Footer"><a href="index.html#watch">Watch</a><a href="index.html#family">The family</a><a href="episodes.html">Episodes</a><a href="index.html#story">Our story</a><a href="index.html#parents">For parents</a><a href="index.html#contact">Contact</a></nav>
+    <nav class="foot-links" aria-label="Footer"><a href="index.html#watch">Watch</a><a href="index.html#family">The family</a><a href="episodes.html">Episodes</a><a href="index.html#story">Our story</a><a href="index.html#parents">For parents</a><a href="index.html#contact">Contact</a><a href="https://www.youtube.com/@theiceberry" rel="noopener">YouTube</a></nav>
     <span>&copy; 2026 The Iceberrys. All characters, names and artwork are original works. All rights reserved.</span>
   </div>
 </footer>
@@ -317,6 +317,22 @@ document.getElementById('copyBtn').addEventListener('click', function () {
   function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy address'; }, 1800); }
   function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected'); }
   try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback); } catch (e) { fallback(); }
+});
+</script>
+<script>
+document.querySelectorAll('.vid-frame.yt').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
+    f.title = btn.getAttribute('aria-label').replace('Play ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    var box = document.createElement('div');
+    box.className = 'vid-frame';
+    box.appendChild(f);
+    btn.replaceWith(box);
+  });
 });
 </script>
 </body>

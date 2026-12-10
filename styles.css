@@ -233,6 +233,11 @@ footer .wrap { display: grid; gap: 14px; }
 .play { width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 6px 24px rgba(59,63,92,.15); position: relative; }
 .play::after { content: ""; position: absolute; left: 30px; top: 22px; border-left: 22px solid var(--lilac-deep); border-top: 15px solid transparent; border-bottom: 15px solid transparent; opacity: .55; }
 .soon-tag { position: absolute; left: 16px; top: 16px; background: var(--ink); color: var(--snow); font-weight: 700; font-size: .82rem; border-radius: 999px; padding: 5px 12px; }
+.vid-frame.yt { border: 0; padding: 0; cursor: pointer; font: inherit; width: 100%; }
+.vid-frame.yt img, .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.vid-frame.yt .play { position: relative; z-index: 1; transition: transform .2s; }
+.vid-frame.yt:hover .play, .vid-frame.yt:focus-visible .play { transform: scale(1.08); }
+.vid-frame.yt .play::after { opacity: 1; }
 .vid figcaption { display: grid; gap: 2px; }
 .vid figcaption b { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
 .vid figcaption span { color: var(--ink-soft); }
