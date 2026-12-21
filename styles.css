@@ -269,3 +269,4 @@ a.badge.soon:hover { background: var(--lilac-deep); border-color: var(--lilac-de
 .ep.live { border: 2px solid var(--lilac); box-shadow: 0 0 0 3px #efe8fb; }
 .ep.live .vid-frame { border-radius: 16px; margin-bottom: 6px; }
 .ep .tag.now { background: var(--mint); }
+.vid { align-content: start; }
